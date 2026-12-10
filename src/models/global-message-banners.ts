@@ -43,7 +43,7 @@ export class GlobalMessageBanner {
         Object.keys(entity.value).forEach((title) => {
             const banner = new GlobalMessageBanner();
             const body = entity.value[title];
-            if (body.level != undefined) { // level property is underfined for Banners set by MS
+            if (body.level !== undefined) { // level property is underfined for Banners set by MS
                 banner.priority = Priority[title.slice(0, 2)];
                 banner.messageId = title.slice(3);
                 banner.message = body.message.replace(aTagLinkRegex, `[$2]($1)`);
